@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Christmas Date Invitation</title>
+
+  <!-- Google Fonts (needs internet) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Inter:wght@300;400;600;700&display=swap">
+  <!-- Our own styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Decorations: blinking lights on top + falling snow (snow is added by script.js) -->
+  <div class="garland"></div>
+  <div id="snow"></div>
+
+  <!-- ============ PAGE 1: THE INVITATION LETTER ============ -->
+  <section class="page show" id="page1">
+    <button class="envelope" id="envelope" aria-label="Open your invitation">
+      <span class="flap"></span>
+      <span class="seal">💌</span>
+    </button>
+    <div class="fredoka" id="envelopeHint">Tap the envelope to open 🎄</div>
+
+    <!-- The letter is hidden until the envelope is clicked -->
+    <div class="letter fredoka" id="letter">
+      <h2>To Romzshie Marfori 💖</h2>
+      <div class="small-title">a Christmas date invitation</div>
+      <p>Will you spend a Christmas date with me? ✨</p>
+      <p>From Josiah</p>
+
+      <button class="yes" id="yesBtn">Yes! 💕</button>
+      <button class="no" id="noBtn">No</button>
+      <div id="begMessage"></div>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 2: DATE & TIME PICKER ============ -->
+  <section class="page" id="page2">
+    <h1 class="title fredoka">Pick our date 🎄</h1>
+
+    <!-- Calendar (the day buttons are created in script.js) -->
+    <div class="panel fredoka">
+      <h2>December 2026</h2>
+      <div id="calendar"></div>
+    </div>
+
+    <!-- Alarm-clock style time picker -->
+    <div class="panel fredoka">
+      <h2>What time? ⏰</h2>
+      <div class="clock">
+
+        <div class="clock-col" data-part="hour">
+          <button class="clock-btn" data-dir="1">▲</button>
+          <div class="clock-value" id="hourValue">12</div>
+          <button class="clock-btn" data-dir="-1">▼</button>
+        </div>
+
+        <div class="clock-colon">:</div>
+
+        <div class="clock-col" data-part="minute">
+          <button class="clock-btn" data-dir="1">▲</button>
+          <div class="clock-value" id="minuteValue">00</div>
+          <button class="clock-btn" data-dir="-1">▼</button>
+        </div>
+
+        <div class="clock-col" data-part="ampm">
+          <button class="clock-btn" data-dir="1">▲</button>
+          <div class="clock-value" id="ampmValue">AM</div>
+          <button class="clock-btn" data-dir="-1">▼</button>
+        </div>
+
+      </div>
+      <p class="tiny">Tap the arrows, or scroll your mouse wheel over a number</p>
+      <p class="picked" id="pickedText"></p>
+    </div>
+
+    <button class="btn" id="next2">Next →</button>
+  </section>
+
+  <!-- ============ PAGE 3: MAIN PLACE ============ -->
+  <section class="page" id="page3">
+    <h1 class="title">Where do you want to go?</h1>
+    <p class="note">Take Note: After dinner We'll go sa CDC</p>
+    <div class="grid" id="grid-main"></div>   <!-- cards are created in script.js -->
+    <button class="btn" id="next3">Next →</button>
+  </section>
+
+  <!-- ============ PAGE 4: BACKUP PLACE ============ -->
+  <section class="page" id="page4">
+    <h1 class="title">If ..... hindi papayagan ni Mommy, where?</h1>
+    <div class="grid" id="grid-backup"></div>
+    <button class="btn" id="next4">Next →</button>
+  </section>
+
+  <!-- ============ PAGE 5: SUMMARY ============ -->
+  <section class="page" id="page5">
+    <div class="confirm">
+      <p class="center">Congratulations you've got yourself a date with :</p>
+      <p class="center">Josiah Datu</p>
+
+      <div class="rows">
+        Date: <b id="sumDate"></b><br>
+        Time: <b id="sumTime"></b><br>
+        Location: <b id="sumMain"></b><br>
+        Backup plan: <b id="sumBackup"></b>
+      </div>
+
+      <p style="margin-top:26px">Things to bring:</p>
+      <ul><li>Romzshie Marfori</li></ul>
+
+      <p class="love fredoka">I LOVE YOU - JOSIAH 💖</p>
+      <p class="center">Date night secured! Put on your absolute best look</p>
+    </div>
+
+    <button class="btn" id="sendBtn">Send my answers 💌</button>
+    <p class="fredoka after-send" id="thanks" hidden>Sent! See you soon 🎄💖</p>
+    <p class="after-send tiny" id="demoNote" hidden>Demo mode: the Google Form isn't connected yet.</p>
+  </section>
+
+  <!-- ============ PHOTO GALLERY POP-UP (used by pages 3 and 4) ============ -->
+  <div id="lightbox">
+    <button id="lbClose" aria-label="Close">✕</button>
+    <div class="lb-row">
+      <button class="lb-btn" id="lbPrev" aria-label="Previous photo">‹</button>
+      <div class="lb-photo"><img id="lbImage" alt=""></div>
+      <button class="lb-btn" id="lbNext" aria-label="Next photo">›</button>
+    </div>
+    <div class="fredoka" id="lbCaption"></div>
+    <button class="btn" id="lbChoose">Choose this spot 💖</button>
+  </div>
+
+  <!-- ============ PINK DORAEMON (drawn with SVG shapes) ============ -->
+  <div id="doraemon">
+    <div id="bubble"></div>
+    <svg viewBox="0 -14 120 149" width="92" aria-label="Pink Doraemon">
+      <g stroke="#3a2a2a" stroke-width="2">
+        <!-- body, belly, pocket, hands -->
+        <ellipse cx="60" cy="112" rx="30" ry="21" fill="#ff8fb8"/>
+        <ellipse cx="60" cy="116" rx="19" ry="14" fill="#fff" stroke="none"/>
+        <path d="M44 114Q60 134 76 114Z" fill="#fff"/>
+        <circle cx="32" cy="106" r="7" fill="#fff"/>
+        <circle cx="88" cy="106" r="7" fill="#fff"/>
+        <!-- head and white face -->
+        <circle cx="60" cy="52" r="46" fill="#ff8fb8"/>
+        <ellipse cx="60" cy="63" rx="36" ry="32" fill="#fff"/>
+        <!-- eyes (the black dots move in script.js) -->
+        <ellipse cx="48" cy="36" rx="11" ry="14" fill="#fff"/>
+        <ellipse cx="72" cy="36" rx="11" ry="14" fill="#fff"/>
+        <circle id="pupilLeft"  cx="51" cy="38" r="4" fill="#222"/>
+        <circle id="pupilRight" cx="69" cy="38" r="4" fill="#222"/>
+        <!-- nose, mouth, whiskers -->
+        <circle cx="60" cy="51" r="6" fill="#e5213a"/>
+        <path d="M60 57V76" fill="none"/>
+        <path d="M34 70Q60 100 86 70" fill="none"/>
+        <path d="M20 58L42 62M20 68L42 67M100 58L78 62M100 68L78 67" fill="none"/>
+        <!-- collar and bell -->
+        <rect x="34" y="94" width="52" height="9" rx="4.5" fill="#e5213a"/>
+        <circle cx="60" cy="108" r="6" fill="#ffd54f"/>
+        <!-- Santa hat -->
+        <path d="M18 24Q44 -26 94 -6Q84 8 102 28Q60 14 18 24Z" fill="#d32f2f"/>
+        <ellipse cx="60" cy="22" rx="44" ry="8" fill="#fff"/>
+        <circle cx="94" cy="-6" r="7" fill="#fff"/>
+      </g>
+    </svg>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

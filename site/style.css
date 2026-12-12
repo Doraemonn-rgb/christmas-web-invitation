@@ -1,0 +1,315 @@
+/* =========================================================
+   style.css  -  how everything LOOKS
+   Tip: change the colors below to restyle the whole site!
+   ========================================================= */
+
+:root {
+  --bg: #82474a;        /* maroon background */
+  --wine: #7c2f33;      /* dark red text */
+  --card: #d9d9d9;      /* gray cards */
+  --red: #ff2d3b;       /* button red */
+  --cream: #fff6e8;     /* letter paper */
+  --pink: #ff8fb8;      /* checkbox / Doraemon pink */
+
+  /* The color tint laid over every place photo. Make the numbers (the last one in each rgba) bigger for a stronger tint */
+  --tint: linear-gradient(180deg, rgba(255,140,160,0.14) 0%, rgba(120,30,55,0.34) 100%);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #fff;
+  font-family: Inter, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+button { font-family: inherit; }
+.fredoka { font-family: Fredoka, Inter, sans-serif; }
+.center { text-align: center; }
+
+/* ---------- Pages: only the one with class "show" is visible ---------- */
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 44px 16px 130px;
+  flex-direction: column;
+  align-items: center;
+}
+.page.show {
+  display: flex;
+  animation: fadeIn 0.5s;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+.title {                                  /* the big question on each page */
+  font-family: Fredoka, Inter, sans-serif;   /* same font as the buttons */
+  font-weight: 600;
+  font-size: clamp(30px, 5.4vw, 56px);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 3px 0 rgba(0,0,0,0.25);
+  margin: 26px 0 12px;
+}
+.note { font: 400 clamp(16px, 2.2vw, 21px) Fredoka, Inter, sans-serif; text-align: center; margin: 0; }
+.tiny { font-size: 13px; opacity: 0.8; text-align: center; }
+
+/* ---------- Decorations ---------- */
+.garland {
+  position: fixed; top: 0; left: 0; right: 0; height: 16px;
+  z-index: 9; pointer-events: none;
+  background:
+    radial-gradient(circle, #ff5252 4px, transparent 5px) 6px 8px / 36px 16px,
+    radial-gradient(circle, #ffd54f 4px, transparent 5px) 18px 8px / 36px 16px,
+    radial-gradient(circle, #69f0ae 4px, transparent 5px) 30px 8px / 36px 16px;
+  animation: twinkle 1.6s infinite alternate;
+}
+@keyframes twinkle { to { opacity: 0.55; } }
+
+#snow i {
+  position: fixed; top: -20px; color: #fff;
+  pointer-events: none; z-index: 1; opacity: 0.8;
+  animation: fall linear infinite;
+}
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+/* ---------- THE BUTTON used everywhere (Next, Send, Choose) ---------- */
+.btn {
+  background: var(--red);
+  color: #fff;
+  border: 0;
+  border-radius: 30px;
+  font: 600 22px Fredoka, sans-serif;
+  padding: 14px 34px;
+  margin-top: 30px;
+  cursor: pointer;
+  position: relative; z-index: 2;
+  transition: transform 0.15s;
+}
+.btn:hover { transform: scale(1.07); }
+.btn:disabled { background: #2e7d32; cursor: default; transform: none; }
+.shake { animation: shake 0.4s; }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+/* ---------- PAGE 1: envelope + letter ---------- */
+.envelope {
+  display: block; position: relative;
+  margin-top: 14vh; width: min(300px, 80vw); height: 190px;
+  background: #e8d3b9; border: 0; border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.4);
+  cursor: pointer;
+  animation: bob 2s ease-in-out infinite;
+}
+.envelope .flap {
+  position: absolute; top: 0; left: 0; width: 100%; height: 58%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);   /* makes a triangle */
+  background: #c9a97f;
+}
+.envelope .seal {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%); font-size: 34px;
+}
+@keyframes bob { 50% { transform: translateY(-10px); } }
+#envelopeHint { margin-top: 20px; font-size: 20px; }
+
+.letter {
+  display: none;                       /* shown by script.js */
+  position: relative; z-index: 2;
+  width: min(470px, 100%);
+  margin-top: 30px; padding: 28px 22px 34px;
+  background: var(--cream); color: var(--wine);
+  border: 6px dashed #c62828; border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 12px 34px rgba(0,0,0,.4);
+  animation: pop 0.6s;
+}
+@keyframes pop { from { transform: scale(.6) rotate(-6deg); opacity: 0; } }
+.letter h2 { font-size: 24px; margin: 0 0 4px; }
+.letter p { font-size: 18px; line-height: 1.5; margin: 10px 0 22px; }
+.small-title { font-size: 15px; opacity: 0.8; }
+
+.yes {
+  background: linear-gradient(#ff5d6c, #d4223a);
+  color: #fff; border: 0; border-radius: 40px;
+  font: 600 34px Fredoka, sans-serif;
+  padding: 16px 64px; cursor: pointer;
+  box-shadow: 0 6px 0 #9b1325;
+  transition: transform 0.2s;
+}
+
+/* The tiny "No" button. When it dodges, JS adds the class "fly" */
+.no {
+  display: block; margin: 34px auto 0;
+  background: none; border: 1px solid #b99; color: #a77;
+  font: 11px Inter, sans-serif;
+  padding: 2px 9px; border-radius: 10px; cursor: pointer;
+}
+.no.fly {
+  position: fixed; margin: 0; z-index: 30;
+  transition: left 0.15s, top 0.15s;
+}
+#begMessage { min-height: 24px; margin-top: 12px; font-size: 15px; font-weight: 600; }
+
+/* ---------- PAGE 2: calendar + alarm clock ---------- */
+.panel {
+  position: relative; z-index: 2;
+  width: min(560px, 100%);
+  margin-top: 18px; padding: 22px 18px;
+  background: var(--cream); color: var(--wine);
+  border: 6px dashed #c62828; border-radius: 18px;
+}
+.panel h2 { margin: 0 0 12px; text-align: center; font-size: 26px; }
+
+#calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+.weekday { font-size: 13px; opacity: 0.7; }
+.day {
+  aspect-ratio: 1; border: 0; border-radius: 50%;
+  background: #fff; color: var(--wine);
+  font: 600 14px Fredoka, sans-serif; cursor: pointer;
+}
+.day:hover:not(:disabled) { background: #ffd6dc; }
+.day:disabled { opacity: 0.3; cursor: not-allowed; }
+.day.selected { background: #d4223a; color: #fff; transform: scale(1.1); }
+
+.clock {
+  display: flex; justify-content: center; align-items: center; gap: 10px;
+  background: #2b1517; border-radius: 16px; padding: 14px;
+}
+.clock-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.clock-value {
+  min-width: 64px; text-align: center;
+  font: 600 48px Fredoka, sans-serif; color: #ff6b6b;
+  text-shadow: 0 0 12px #ff2d3b99;      /* glowing digital look */
+}
+.clock-colon { font: 600 48px Fredoka, sans-serif; color: #ff6b6b; }
+.clock-btn {
+  background: #ffffff22; color: #fff; border: 0;
+  width: 52px; height: 36px; border-radius: 10px;
+  font-size: 18px; cursor: pointer;
+}
+.clock-btn:hover { background: #ffffff44; }
+.picked { text-align: center; font-weight: 600; min-height: 22px; margin: 12px 0 0; }
+
+/* ---------- PAGES 3 & 4: place cards ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));  /* 3 columns on desktop, stacks on phones */
+  gap: 40px; width: min(1150px, 100%);
+  margin-top: 38px; position: relative; z-index: 2;
+}
+.card { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.label { font: 600 21px Fredoka, Inter, sans-serif; text-align: center; }
+
+.preview {
+  position: relative; width: 100%; aspect-ratio: 4 / 3;
+  background: var(--card); overflow: hidden; cursor: pointer;
+  border-radius: 16px;
+  border: 3px solid rgba(255,255,255,0.2);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.4);
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.preview:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 16px 34px rgba(0,0,0,0.5); }
+.preview img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: saturate(1.15) contrast(1.08);        /* makes the photo less dull */
+}
+/* the color tint on top of the photo; it fades away when you hover so you see the true colors */
+.preview::after {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: var(--tint); pointer-events: none;
+  transition: opacity 0.3s;
+}
+.preview:hover::after { opacity: 0.25; }
+.preview svg {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 38px; filter: drop-shadow(0 0 4px rgba(0,0,0,0.7));
+}
+.counter {
+  position: absolute; left: 10px; bottom: 10px; z-index: 2;
+  background: rgba(0,0,0,0.55); border-radius: 12px;
+  padding: 3px 10px; font-size: 13px;
+}
+
+.check {
+  appearance: none; width: 26px; height: 26px; margin: 0;
+  background: var(--card); border-radius: 6px; cursor: pointer;
+  display: grid; place-items: center;
+  transition: transform 0.15s;
+}
+.check:hover { transform: scale(1.12); }
+.check:checked { background: var(--pink); }
+.check:checked::after { content: "✓"; color: #fff; font-size: 19px; font-weight: 700; }
+
+/* the card she picked glows pink */
+.card.selected .preview { border-color: var(--pink); box-shadow: 0 0 0 4px rgba(255,143,184,0.45), 0 14px 32px rgba(0,0,0,0.5); }
+.card.selected .label { color: #ffd6e6; }
+
+/* ---------- Photo pop-up ---------- */
+#lightbox {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(0,0,0,.85);
+  display: none;
+  flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; padding: 16px;
+}
+#lightbox.open { display: flex; }
+.lb-row { display: flex; align-items: center; gap: 8px; }
+#lbImage { display: block; max-width: min(78vw, 820px); max-height: 62vh; filter: saturate(1.15) contrast(1.08); }
+.lb-photo { position: relative; line-height: 0; border-radius: 12px; overflow: hidden; }
+.lb-photo::after { content: ""; position: absolute; inset: 0; background: var(--tint); opacity: 0.7; pointer-events: none; }
+.lb-btn {
+  background: rgba(255,255,255,.2); color: #fff; border: 0;
+  width: 44px; height: 44px; border-radius: 50%;
+  font-size: 30px; cursor: pointer;
+}
+#lbClose {
+  position: fixed; top: 20px; right: 16px;
+  background: rgba(255,255,255,.2); color: #fff; border: 0;
+  width: 40px; height: 40px; border-radius: 50%;
+  font-size: 20px; cursor: pointer;
+}
+#lightbox .btn { margin-top: 0; font-size: 18px; }
+
+/* ---------- PAGE 5: confirmation card ---------- */
+.confirm {
+  position: relative; z-index: 2;
+  width: min(520px, 100%); margin-top: 20px; padding: 34px 28px;
+  background: var(--card); color: #7c3a3d;
+  text-transform: uppercase; font-size: 18px; line-height: 1.5;
+}
+.confirm p.center { margin: 0 0 14px; }
+.confirm .rows { margin-top: 34px; line-height: 1.7; }
+.confirm b { font-weight: 400; color: #5a1f22; }
+.confirm ul { margin: 4px 0 30px; padding-left: 22px; }
+.love { text-align: center; font-size: 24px; font-weight: 600; margin: 0 0 22px; }
+.after-send { text-align: center; max-width: 420px; margin-top: 12px; position: relative; z-index: 2; }
+
+/* ---------- Doraemon ---------- */
+#doraemon {
+  position: fixed; left: 8px; bottom: 6px; z-index: 40;
+  width: 92px; cursor: pointer;
+}
+#doraemon svg { display: block; animation: bob 2.4s ease-in-out infinite; }
+#bubble {
+  position: absolute; left: 62px; bottom: 96px;
+  width: max-content; max-width: min(220px, 70vw);
+  background: #fff; color: var(--wine);
+  font: 600 14px Fredoka, sans-serif;
+  border-radius: 14px; padding: 8px 12px;
+  opacity: 0; transform: scale(.8);
+  transition: 0.25s; pointer-events: none;
+}
+#bubble.show { opacity: 1; transform: none; }
+
+/* floating hearts when you press Yes / Send */
+.heart {
+  position: fixed; bottom: 20vh; font-size: 26px;
+  pointer-events: none; z-index: 60;
+  animation: floatUp 1.8s forwards;
+}
+@keyframes floatUp { to { transform: translateY(-60vh); opacity: 0; } }
